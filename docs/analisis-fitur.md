@@ -27,3 +27,13 @@ murah, cepat, dan mudah diuji daripada model.
    "alasan": "Judul menyebut pencatat keuangan"}.
 - Keluaran divalidasi Pydantic (kategori harus dari daftar Literal),
   sehingga aplikasi tidak pernah menerima kategori karangan model.
+
+## Bagian 1 Soal 3: bila keyakinan model rendah
+
+Bila keyakinan di bawah 0,6, aplikasi tidak mengisi kategori secara
+otomatis. Yang ditampilkan: label "Dibuat AI — keyakinan rendah",
+saran kategori tetap terlihat tetapi kolom kategori dibiarkan untuk
+dipilih sendiri oleh pengguna, dan tombol simpan tetap bisa dipakai
+setelah pengguna memilih. Manusia yang memutuskan, model hanya
+memberi saran, karena kategori yang salah membuat proyek sulit
+ditemukan lewat filter.
