@@ -15,3 +15,15 @@ kategori**. Keduanya pasti dan sederhana: tampilkan item yang
 kategorinya sama dengan pilihan pengguna, lalu hitung jumlah item per
 kategori. Hasilnya harus tepat, bukan tebakan, jadi aturan biasa lebih
 murah, cepat, dan mudah diuji daripada model.
+
+## Bagian 1 Soal 2: jenis tugas, masukan, keluaran fitur ML
+
+- Jenis tugas: klasifikasi teks (satu label dari daftar kategori tetap).
+- Masukan: judul proyek dan teknologi, contoh
+  "Dashboard Pencatat Keuangan Mahasiswa" + "Vue.js, Chart.js".
+- Keluaran: kategori terpilih dari daftar tetap, nilai keyakinan
+  0 sampai 1, dan alasan singkat, contoh
+  {"kategori": "Keuangan", "keyakinan": 0.92,
+   "alasan": "Judul menyebut pencatat keuangan"}.
+- Keluaran divalidasi Pydantic (kategori harus dari daftar Literal),
+  sehingga aplikasi tidak pernah menerima kategori karangan model.
