@@ -8,8 +8,8 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import (BaseDocTemplate, Frame, Image as RLImage,
-                                KeepTogether, PageTemplate, Paragraph,
-                                Spacer, Table, TableStyle)
+                                KeepTogether, NextPageTemplate, PageTemplate,
+                                Paragraph, Spacer, Table, TableStyle)
 
 TEMPLATE = ("/home/hatch/workspace/projects/IF25-22014-starter/"
             "02 Hands-on/P13 - AI - Hands-on/Lembar Hands-on P13.pdf")
@@ -97,6 +97,7 @@ def tabel_info():
 
 
 isi = [
+    NextPageTemplate('sisa'),
     Paragraph("Tugas 4 — Bagian 4: Fitur AI Website UTS", s_judul),
     Spacer(1, 3 * mm),
     tabel_info(),
@@ -166,9 +167,12 @@ isi = [
 buf = io.BytesIO()
 doc = BaseDocTemplate(buf, pagesize=A4,
                       leftMargin=15 * mm, rightMargin=15 * mm,
-                      topMargin=105 * mm, bottomMargin=18 * mm)
-frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="isi")
-doc.addPageTemplates([PageTemplate(id="t", frames=[frame])])
+                      topMargin=18 * mm, bottomMargin=18 * mm)
+frame1 = Frame(doc.leftMargin, doc.bottomMargin, doc.width,
+               H - 105 * mm - doc.bottomMargin, id="pertama")
+frame2 = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="sisa")
+doc.addPageTemplates([PageTemplate(id="pertama", frames=[frame1]),
+                      PageTemplate(id="sisa", frames=[frame2])])
 doc.build(isi)
 
 template = pymupdf.open(TEMPLATE)
@@ -176,10 +180,11 @@ overlay = pymupdf.open(stream=buf.getvalue(), filetype="pdf")
 hasil = pymupdf.open()
 for i in range(len(overlay)):
     halaman = hasil.new_page(width=W, height=H)
-    halaman.show_pdf_page(halaman.rect, template, 0)
-    # tutupi isi template di bawah banner sampai di atas footer
-    halaman.draw_rect(pymupdf.Rect(0, 292, W, 798),
-                      color=(1, 1, 1), fill=(1, 1, 1))
+    if i == 0:
+        # template hands-on hanya di halaman pertama
+        halaman.show_pdf_page(halaman.rect, template, 0)
+        halaman.draw_rect(pymupdf.Rect(0, 292, W, 798),
+                          color=(1, 1, 1), fill=(1, 1, 1))
     halaman.show_pdf_page(halaman.rect, overlay, i)
     halaman.insert_text((W - 95, H - 22), f"Halaman {i + 1}",
                         fontsize=8, color=(0.3, 0.3, 0.3))
